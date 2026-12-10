@@ -266,7 +266,7 @@ if ( ! class_exists( 'MetaContentClass' ) ) {
 	 * @param string     $type   Legacy parameter.
 	 * @param string     $string Legacy parameter.
 	 */
-	function getmetacontent( $id = '', $type = '', $string = '' ) {
+	function meta_content_display( $id = '', $type = '', $string = '' ) {
 		global $post, $MetaContentClass;
 
 		if ( '' === $id ) {
@@ -282,6 +282,19 @@ if ( ! class_exists( 'MetaContentClass' ) ) {
 		$output = $MetaContentClass->individualcontent( $id, $type, $string );
 		if ( false !== $output && null !== $output ) {
 			echo wp_kses_post( $output );
+		}
+	}
+
+	if ( ! function_exists( 'getmetacontent' ) ) {
+		/**
+		 * Legacy backward-compatible template tag for meta_content_display().
+		 *
+		 * @param int|string $id     Optional post ID.
+		 * @param string     $type   Legacy parameter.
+		 * @param string     $string Legacy parameter.
+		 */
+		function getmetacontent( $id = '', $type = '', $string = '' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Legacy public template tag preserved for backward compatibility.
+			meta_content_display( $id, $type, $string );
 		}
 	}
 
